@@ -1,0 +1,32 @@
+{
+	"name": "github-stats-extended",
+	"main": "cloudflare/worker.js",
+	// Set to the date the config was last changed.
+	"compatibility_date": "2026-12-10",
+	// Builds Dockerfile.vercel and runs it as one Container per Durable Object instance.
+	"containers": [
+		{
+			"class_name": "StatsContainer",
+			"scheduling_policy": "durable_object",
+			"images": {
+				"base": {
+					"dockerfile": "./Dockerfile.vercel",
+				},
+			},
+		},
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "STATS_CONTAINER",
+				"class_name": "StatsContainer",
+			},
+		],
+	},
+	"exports": {
+		"StatsContainer": {
+			"type": "durable-object",
+			"storage": "sqlite",
+		},
+	},
+}
